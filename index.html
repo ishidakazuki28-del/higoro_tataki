@@ -382,7 +382,7 @@
       min-height: 1.2em;
     }
 
-    /* ご褒美コンテンツ用オーバーレイ */
+    /* ご褒美・信じる演出用オーバーレイ */
     .reward-overlay {
       position: fixed;
       inset: 0;
@@ -595,7 +595,7 @@
     </div>
   </div>
 
-  <!-- ご褒美コンテンツ画面 -->
+  <!-- ご褒美・信じる演出画面 -->
   <div id="rewardOverlay" class="reward-overlay hidden">
     <div class="reward-rays"></div>
     <div class="reward-content">
@@ -609,7 +609,7 @@
   <!-- 暗転・RPG風画面 -->
   <div id="blackoutScreen" class="blackout-screen hidden">
     <div class="rpg-window">
-      <p class="rpg-text">東にポテチを食べられてしまった！</p>
+      <p id="rpgText" class="rpg-text">東にポテチを食べられてしまった！</p>
     </div>
     <button id="dieBtn" class="die-btn">死ぬ</button>
   </div>
@@ -626,6 +626,14 @@
       'お前の頑張り、ここから見ていたぞ',
       'それじゃあさっそく…',
       'お前のポテチ、全部食べるよ'
+    ];
+
+    const BELIEVE_LINES = [
+      '信じてくれてありがとう',
+      '信じてくれて本当に嬉しいよ',
+      'でも…',
+      'あんまり人を信じてはいけないよ',
+      'じゃあポテチ全部食べるよ'
     ];
 
     const HIGH_SCORE_KEY = 'higoro_tataki_high_score';
@@ -648,6 +656,7 @@
     const rewardOverlay = document.getElementById('rewardOverlay');
     const rewardText = document.getElementById('rewardText');
     const blackoutScreen = document.getElementById('blackoutScreen');
+    const rpgText = document.getElementById('rpgText');
     const dieBtn = document.getElementById('dieBtn');
     const bgm = document.getElementById('bgm');
     const muteBtn = document.getElementById('muteBtn');
@@ -906,7 +915,6 @@
       finalScoreEl.textContent = score;
       rewardBtn.classList.add('hidden');
 
-      // ハイスコア判定・保存
       const currentHigh = getHighScore();
       if (score > currentHigh) {
         localStorage.setItem(HIGH_SCORE_KEY, String(score));
@@ -935,9 +943,13 @@
       }
     }
 
-    function startReward() {
+    function playDivineSequence(lines, finalRpgMessage) {
       clearRewardTimers();
       resultScreen.classList.add('hidden');
+      settingsScreen.classList.add('hidden');
+      startScreen.classList.add('hidden');
+      rpgText.textContent = finalRpgMessage;
+
       rewardOverlay.classList.remove('hidden');
       rewardText.classList.remove('show');
       rewardText.textContent = '';
@@ -945,7 +957,7 @@
       const interval = 2000;
       const fadeOutTime = 1400;
 
-      REWARD_LINES.forEach((line, index) => {
+      lines.forEach((line, index) => {
         const startAt = index * interval;
 
         rewardTimers.push(setTimeout(() => {
@@ -958,7 +970,7 @@
         }, startAt + fadeOutTime));
       });
 
-      const blackoutAt = REWARD_LINES.length * interval;
+      const blackoutAt = lines.length * interval;
       rewardTimers.push(setTimeout(() => {
         blackoutScreen.classList.remove('hidden');
         requestAnimationFrame(() => {
@@ -990,13 +1002,14 @@
       settingsScreen.classList.remove('hidden');
     });
     document.getElementById('believeBtn').addEventListener('click', () => {
-      settingsScreen.classList.add('hidden');
-      startScreen.classList.remove('hidden');
+      playDivineSequence(BELIEVE_LINES, '東にポテチを全部食べられてしまった！');
     });
     document.getElementById('doubtBtn').addEventListener('click', () => {
       window.location.href = 'https://x.com/bougain_masaya';
     });
-    rewardBtn.addEventListener('click', startReward);
+    rewardBtn.addEventListener('click', () => {
+      playDivineSequence(REWARD_LINES, '東にポテチを食べられてしまった！');
+    });
     dieBtn.addEventListener('click', backToHome);
   </script>
 </body>
