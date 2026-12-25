@@ -62,7 +62,19 @@
     .subtitle {
       font-size: 0.9rem;
       color: #555;
-      margin: 0 0 16px;
+      margin: 0 0 12px;
+    }
+
+    .highscore-box {
+      display: inline-block;
+      background: #fff8e1;
+      border: 2px solid #ffd54f;
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #e65100;
+      margin-bottom: 14px;
     }
 
     .legend {
@@ -118,6 +130,55 @@
     .btn:active {
       transform: translateY(4px);
       box-shadow: 0 2px 0 #c41e3a;
+    }
+
+    .settings-btn {
+      display: inline-block;
+      margin-top: 14px;
+      background: #f1f2f6;
+      color: #2f3542;
+      border: 2px solid #ced6e0;
+      border-radius: 50px;
+      padding: 10px 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #a4b0be;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .settings-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #a4b0be;
+    }
+
+    .choice-btn {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.97);
+    }
+
+    .choice-believe {
+      background: linear-gradient(180deg, #2ed573 0%, #26af61 100%);
+      color: #fff;
+      box-shadow: 0 5px 0 #1b8045;
+    }
+
+    .choice-doubt {
+      background: linear-gradient(180deg, #57606f 0%, #2f3542 100%);
+      color: #fff;
+      box-shadow: 0 5px 0 #1e222a;
     }
 
     .reward-btn {
@@ -287,7 +348,15 @@
       font-size: 3rem;
       font-weight: 900;
       color: #ff4757;
-      margin: 10px 0 6px;
+      margin: 10px 0 4px;
+    }
+
+    .new-record {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #ff9f00;
+      margin-bottom: 6px;
+      animation: pulse 0.8s infinite;
     }
 
     .result-lead {
@@ -309,7 +378,7 @@
       font-size: 1.05rem;
       font-weight: bold;
       color: #ff4757;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       min-height: 1.2em;
     }
 
@@ -465,6 +534,7 @@
     <div id="startScreen" class="card">
       <h1>日頃叩き</h1>
       <p class="subtitle">制限時間を30秒！日頃を思いっきり叩こう！</p>
+      <div class="highscore-box">🏆 ハイスコア: <span id="startHighScore">0</span> 点</div>
 
       <div class="legend">
         <div class="legend-item">
@@ -481,7 +551,19 @@
         </div>
       </div>
 
-      <button id="startBtn" class="btn">ゲームスタート！</button>
+      <div>
+        <button id="startBtn" class="btn">ゲームスタート！</button>
+      </div>
+      <div>
+        <button id="settingsBtn" class="settings-btn">設定</button>
+      </div>
+    </div>
+
+    <!-- 設定画面 -->
+    <div id="settingsScreen" class="card hidden">
+      <h1>設定</h1>
+      <button id="believeBtn" class="choice-btn choice-believe">ジャンクション東を信じる</button>
+      <button id="doubtBtn" class="choice-btn choice-doubt">ジャンクション東を信じない</button>
     </div>
 
     <!-- ゲーム画面 -->
@@ -499,6 +581,8 @@
     <div id="resultScreen" class="card hidden">
       <h1>終了！</h1>
       <div class="result-score"><span id="finalScore">0</span> 点</div>
+      <div id="newRecordBadge" class="new-record hidden">🎉 NEW RECORD! ハイスコア更新！</div>
+      <div class="highscore-box">🏆 ハイスコア: <span id="resultHighScore">0</span> 点</div>
       <div class="result-lead">あなたの日頃叩きレベルは…</div>
       <div id="resultLevel" class="result-level"></div>
       <div id="resultMsg" class="result-msg"></div>
@@ -544,7 +628,10 @@
       'お前のポテチ、全部食べるよ'
     ];
 
+    const HIGH_SCORE_KEY = 'higoro_tataki_high_score';
+
     const startScreen = document.getElementById('startScreen');
+    const settingsScreen = document.getElementById('settingsScreen');
     const gameScreen = document.getElementById('gameScreen');
     const resultScreen = document.getElementById('resultScreen');
     const gridEl = document.getElementById('grid');
@@ -552,6 +639,9 @@
     const timeLeftEl = document.getElementById('timeLeft');
     const comboBadge = document.getElementById('comboBadge');
     const finalScoreEl = document.getElementById('finalScore');
+    const startHighScoreEl = document.getElementById('startHighScore');
+    const resultHighScoreEl = document.getElementById('resultHighScore');
+    const newRecordBadge = document.getElementById('newRecordBadge');
     const resultLevelEl = document.getElementById('resultLevel');
     const resultMsgEl = document.getElementById('resultMsg');
     const rewardBtn = document.getElementById('rewardBtn');
@@ -570,6 +660,19 @@
       bgm.muted = isMuted;
       muteBtn.textContent = isMuted ? '🔇' : '🔊';
     });
+
+    function getHighScore() {
+      const saved = localStorage.getItem(HIGH_SCORE_KEY);
+      return saved ? parseInt(saved, 10) || 0 : 0;
+    }
+
+    function updateHighScoreDisplay() {
+      const hs = getHighScore();
+      startHighScoreEl.textContent = hs;
+      resultHighScoreEl.textContent = hs;
+    }
+
+    updateHighScoreDisplay();
 
     let holes = [];
     let score = 0;
@@ -772,6 +875,7 @@
       comboBadge.textContent = '';
 
       startScreen.classList.add('hidden');
+      settingsScreen.classList.add('hidden');
       resultScreen.classList.add('hidden');
       gameScreen.classList.remove('hidden');
 
@@ -802,6 +906,16 @@
       finalScoreEl.textContent = score;
       rewardBtn.classList.add('hidden');
 
+      // ハイスコア判定・保存
+      const currentHigh = getHighScore();
+      if (score > currentHigh) {
+        localStorage.setItem(HIGH_SCORE_KEY, String(score));
+        newRecordBadge.classList.remove('hidden');
+      } else {
+        newRecordBadge.classList.add('hidden');
+      }
+      updateHighScoreDisplay();
+
       if (score <= 250) {
         resultLevelEl.textContent = 'しおみゃんレベル';
         resultMsgEl.textContent = '';
@@ -828,8 +942,8 @@
       rewardText.classList.remove('show');
       rewardText.textContent = '';
 
-      const interval = 2000; // 2秒ごとに切り替え
-      const fadeOutTime = 1400; // 1.4秒表示して0.6秒かけてフェードアウト
+      const interval = 2000;
+      const fadeOutTime = 1400;
 
       REWARD_LINES.forEach((line, index) => {
         const startAt = index * interval;
@@ -844,7 +958,6 @@
         }, startAt + fadeOutTime));
       });
 
-      // 最後のセリフ後に暗転＆RPG風画面を表示
       const blackoutAt = REWARD_LINES.length * interval;
       rewardTimers.push(setTimeout(() => {
         blackoutScreen.classList.remove('hidden');
@@ -865,11 +978,24 @@
       rewardOverlay.classList.add('hidden');
       resultScreen.classList.add('hidden');
       gameScreen.classList.add('hidden');
+      settingsScreen.classList.add('hidden');
+      updateHighScoreDisplay();
       startScreen.classList.remove('hidden');
     }
 
     document.getElementById('startBtn').addEventListener('click', startGame);
     document.getElementById('retryBtn').addEventListener('click', startGame);
+    document.getElementById('settingsBtn').addEventListener('click', () => {
+      startScreen.classList.add('hidden');
+      settingsScreen.classList.remove('hidden');
+    });
+    document.getElementById('believeBtn').addEventListener('click', () => {
+      settingsScreen.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+    });
+    document.getElementById('doubtBtn').addEventListener('click', () => {
+      window.location.href = 'https://x.com/bougain_masaya';
+    });
     rewardBtn.addEventListener('click', startReward);
     dieBtn.addEventListener('click', backToHome);
   </script>
