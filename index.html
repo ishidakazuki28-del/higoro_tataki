@@ -135,6 +135,19 @@
     .hud .time { color: #1e90ff; font-size: 1.25rem; }
     .hud .time.danger { color: #ff4757; animation: pulse 0.5s infinite; }
 
+    .mute-btn {
+      background: #fff;
+      border: 2px solid #ffd32a;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     @keyframes pulse {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.18); }
@@ -259,6 +272,9 @@
   </style>
 </head>
 <body>
+  <!-- BGM用オーディオ -->
+  <audio id="bgm" src="gemini_music(1).mp3" loop preload="auto"></audio>
+
   <div class="container">
     <!-- タイトル画面 -->
     <div id="startScreen" class="card">
@@ -288,6 +304,7 @@
       <div class="hud">
         <div>スコア: <span id="score" class="score">0</span></div>
         <div>残り: <span id="timeLeft" class="time">30</span>秒</div>
+        <button id="muteBtn" class="mute-btn" title="音ON/OFF">🔊</button>
       </div>
       <div id="comboBadge" class="combo-badge"></div>
       <div class="grid" id="grid"></div>
@@ -318,6 +335,17 @@
     const comboBadge = document.getElementById('comboBadge');
     const finalScoreEl = document.getElementById('finalScore');
     const resultMsgEl = document.getElementById('resultMsg');
+    const bgm = document.getElementById('bgm');
+    const muteBtn = document.getElementById('muteBtn');
+
+    bgm.volume = 0.5; // BGM音量（0.0〜1.0）
+    let isMuted = false;
+
+    muteBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      bgm.muted = isMuted;
+      muteBtn.textContent = isMuted ? '🔇' : '🔊';
+    });
 
     let holes = [];
     let score = 0;
@@ -338,7 +366,7 @@
     }
 
     function playSound(type) {
-      if (!audioCtx) return;
+      if (!audioCtx || isMuted) return;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.connect(gain);
@@ -500,6 +528,9 @@
 
     function startGame() {
       initAudio();
+      bgm.currentTime = 0;
+      bgm.play().catch(() => {});
+
       score = 0;
       timeLeft = 30;
       combo = 0;
@@ -531,6 +562,7 @@
 
     function endGame() {
       isPlaying = false;
+      bgm.pause();
       clearInterval(timerId);
       clearTimeout(spawnTimerId);
       holes.forEach(h => h.hole.classList.remove('up'));
