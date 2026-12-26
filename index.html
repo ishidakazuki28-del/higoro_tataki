@@ -306,6 +306,34 @@
       filter: contrast(1.1);
     }
 
+    /* 虹色枠の「工藤」用スタイル */
+    .mole.kudo {
+      padding: 5px;
+      background: conic-gradient(
+        from 0deg,
+        #ff0000,
+        #ff9900,
+        #ffff00,
+        #00ff00,
+        #00ffff,
+        #0000ff,
+        #ff00ff,
+        #ff0000
+      );
+      animation: rainbowSpin 0.8s linear infinite;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 0 28px #ff00ff;
+    }
+
+    .mole.kudo img {
+      border: none;
+      background: #fff;
+    }
+
+    @keyframes rainbowSpin {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
     .badge {
       position: absolute;
       bottom: -2px;
@@ -325,6 +353,12 @@
 
     .badge.star {
       background: #ffa502;
+    }
+
+    .badge.rainbow {
+      background: linear-gradient(135deg, #ff0080, #ff8c00, #40e0d0);
+      font-size: 0.8rem;
+      font-weight: 900;
     }
 
     .pop-text {
@@ -618,7 +652,8 @@
     const IMAGES = {
       normal: '1798214374301.jpg',
       rare: '1798214374518.jpg',
-      bomb: 'markup_1000003486.png'
+      bomb: 'markup_1000003486.png',
+      kudo: 'markup_1000003502.png'
     };
 
     const REWARD_LINES = [
@@ -689,6 +724,8 @@
     let combo = 0;
     let timerId = null;
     let spawnTimerId = null;
+    let kudoTimerId = null;
+    let kudoSpawned = false;
     let rewardTimers = [];
     let isPlaying = false;
     let audioCtx = null;
@@ -732,6 +769,16 @@
         gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
         osc.start(now);
         osc.stop(now + 0.24);
+      } else if (type === 'kudo') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.06);
+        osc.frequency.setValueAtTime(783.99, now + 0.12);
+        osc.frequency.setValueAtTime(1046.5, now + 0.18);
+        gain.gain.setValueAtTime(0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.38);
+        osc.start(now);
+        osc.stop(now + 0.38);
       } else if (type === 'bomb') {
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(150, now);
@@ -798,6 +845,11 @@
         gameScreen.classList.remove('shake');
         void gameScreen.offsetWidth;
         gameScreen.classList.add('shake');
+      } else if (type === 'kudo') {
+        playSound('kudo');
+        combo++;
+        score += 100;
+        showPopText('+100 工藤!!', x, y, '#ff00aa');
       } else if (type === 'rare') {
         playSound('rare');
         combo++;
@@ -816,6 +868,26 @@
 
       scoreEl.textContent = score;
       comboBadge.textContent = combo >= 3 ? `🔥 ${combo} コンボ！` : '';
+    }
+
+    function spawnKudo() {
+      if (!isPlaying || kudoSpawned) return;
+      const available = holes.filter(h => !h.hole.classList.contains('up'));
+      const pool = available.length > 0 ? available : holes;
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+
+      kudoSpawned = true;
+      picked.hole.dataset.type = 'kudo';
+      picked.hole.dataset.hit = 'false';
+      picked.mole.className = 'mole kudo';
+      picked.img.src = IMAGES.kudo;
+      picked.badge.textContent = '🌈';
+      picked.badge.className = 'badge rainbow';
+      picked.hole.classList.add('up');
+
+      setTimeout(() => {
+        picked.hole.classList.remove('up');
+      }, 950);
     }
 
     function spawnMole() {
@@ -876,7 +948,9 @@
       score = 0;
       timeLeft = 30;
       combo = 0;
+      kudoSpawned = false;
       isPlaying = true;
+      clearTimeout(kudoTimerId);
 
       scoreEl.textContent = score;
       timeLeftEl.textContent = timeLeft;
@@ -890,6 +964,10 @@
 
       createBoard();
       spawnMole();
+
+      // 30秒のあいだでランダムなタイミング（5〜25秒後）に1回だけ虹色「工藤」を出現させる
+      const kudoDelay = (Math.random() * 20 + 5) * 1000;
+      kudoTimerId = setTimeout(spawnKudo, kudoDelay);
 
       timerId = setInterval(() => {
         timeLeft--;
@@ -908,6 +986,7 @@
       bgm.pause();
       clearInterval(timerId);
       clearTimeout(spawnTimerId);
+      clearTimeout(kudoTimerId);
       holes.forEach(h => h.hole.classList.remove('up'));
 
       gameScreen.classList.add('hidden');
