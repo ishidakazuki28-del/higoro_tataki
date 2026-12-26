@@ -95,6 +95,35 @@
       box-shadow: 0 2px 8px rgba(255, 107, 129, 0.4);
     }
 
+    /* スペシャルモード結果画面の東の写真＋キャプション */
+    .special-result-comment {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #fff8e1;
+      border: 2px solid #ffd54f;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin: 8px auto 12px;
+      max-width: 280px;
+    }
+
+    .special-result-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffa502;
+      box-shadow: 0 0 12px rgba(255, 165, 2, 0.6);
+      margin-bottom: 6px;
+    }
+
+    .special-result-caption {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #d84315;
+    }
+
     .legend {
       display: flex;
       justify-content: space-around;
@@ -671,6 +700,10 @@
     <div id="resultScreen" class="card hidden">
       <h1>終了！</h1>
       <div id="resultSpecialBadge" class="special-badge hidden">💋 スペシャルモード結果</div>
+      <div id="specialResultComment" class="special-result-comment hidden">
+        <img src="1798214374518.jpg" alt="東" class="special-result-img" />
+        <div class="special-result-caption">まあ、君の実力じゃないけどね</div>
+      </div>
       <div class="result-score"><span id="finalScore">0</span> 点</div>
       <div id="newRecordBadge" class="new-record hidden">🎉 NEW RECORD! ハイスコア更新！</div>
       <div id="noRecordNote" class="no-record-note hidden">※スペシャルモードの記録はハイスコアに保存されません</div>
@@ -748,6 +781,7 @@
     const resultScreen = document.getElementById('resultScreen');
     const specialBadge = document.getElementById('specialBadge');
     const resultSpecialBadge = document.getElementById('resultSpecialBadge');
+    const specialResultComment = document.getElementById('specialResultComment');
     const gridEl = document.getElementById('grid');
     const scoreEl = document.getElementById('score');
     const timeLeftEl = document.getElementById('timeLeft');
@@ -1092,12 +1126,14 @@
       rewardBtn.classList.add('hidden');
 
       if (isSpecialMode) {
-        // スペシャルモードはハイスコア記録なし
+        // スペシャルモードはハイスコア記録なし＋東の写真＆キャプション表示
         resultSpecialBadge.classList.remove('hidden');
+        specialResultComment.classList.remove('hidden');
         newRecordBadge.classList.add('hidden');
         noRecordNote.classList.remove('hidden');
       } else {
         resultSpecialBadge.classList.add('hidden');
+        specialResultComment.classList.add('hidden');
         noRecordNote.classList.add('hidden');
         const currentHigh = getHighScore();
         if (score > currentHigh) {
