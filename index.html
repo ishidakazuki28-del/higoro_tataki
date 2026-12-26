@@ -178,7 +178,6 @@
       box-shadow: 0 2px 8px rgba(255, 107, 129, 0.4);
     }
 
-    /* スペシャルモード結果画面の東の写真＋キャプション */
     .special-result-comment {
       display: flex;
       flex-direction: column;
@@ -237,13 +236,8 @@
       pointer-events: none;
     }
 
-    .legend-img.rare {
-      border-color: #ffa502;
-    }
-
-    .legend-img.bomb {
-      border-color: #ff4757;
-    }
+    .legend-img.rare { border-color: #ffa502; }
+    .legend-img.bomb { border-color: #ff4757; }
 
     .btn {
       background: linear-gradient(180deg, #ff6b81 0%, #ff4757 100%);
@@ -319,27 +313,10 @@
       transition: transform 0.1s;
     }
 
-    .choice-btn:active {
-      transform: scale(0.97);
-    }
-
-    .choice-believe {
-      background: linear-gradient(180deg, #2ed573 0%, #26af61 100%);
-      color: #fff;
-      box-shadow: 0 5px 0 #1b8045;
-    }
-
-    .choice-doubt {
-      background: linear-gradient(180deg, #57606f 0%, #2f3542 100%);
-      color: #fff;
-      box-shadow: 0 5px 0 #1e222a;
-    }
-
-    .choice-kiss {
-      background: linear-gradient(180deg, #ff7eb3 0%, #ff4785 100%);
-      color: #fff;
-      box-shadow: 0 5px 0 #c2185b;
-    }
+    .choice-btn:active { transform: scale(0.97); }
+    .choice-believe { background: linear-gradient(180deg, #2ed573 0%, #26af61 100%); color: #fff; box-shadow: 0 5px 0 #1b8045; }
+    .choice-doubt { background: linear-gradient(180deg, #57606f 0%, #2f3542 100%); color: #fff; box-shadow: 0 5px 0 #1e222a; }
+    .choice-kiss { background: linear-gradient(180deg, #ff7eb3 0%, #ff4785 100%); color: #fff; box-shadow: 0 5px 0 #c2185b; }
 
     .reward-btn {
       background: linear-gradient(180deg, #ffd700 0%, #ff9f00 100%);
@@ -442,9 +419,7 @@
       pointer-events: auto;
     }
 
-    .hole.up .mole {
-      bottom: 7%;
-    }
+    .hole.up .mole { bottom: 7%; }
 
     .mole img {
       width: 100%;
@@ -455,39 +430,17 @@
       pointer-events: none;
     }
 
-    .mole.rare img {
-      border-color: #ffa502;
-      box-shadow: 0 0 14px #ffd32a;
-    }
+    .mole.rare img { border-color: #ffa502; box-shadow: 0 0 14px #ffd32a; }
+    .mole.bomb img { border-color: #ff4757; box-shadow: 0 0 14px #ff4757; filter: contrast(1.1); }
 
-    .mole.bomb img {
-      border-color: #ff4757;
-      box-shadow: 0 0 14px #ff4757;
-      filter: contrast(1.1);
-    }
-
-    /* 虹色枠の「工藤」用スタイル */
     .mole.kudo {
       padding: 5px;
-      background: conic-gradient(
-        from 0deg,
-        #ff0000,
-        #ff9900,
-        #ffff00,
-        #00ff00,
-        #00ffff,
-        #0000ff,
-        #ff00ff,
-        #ff0000
-      );
+      background: conic-gradient(from 0deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
       animation: rainbowSpin 0.8s linear infinite;
       box-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 0 28px #ff00ff;
     }
 
-    .mole.kudo img {
-      border: none;
-      background: #fff;
-    }
+    .mole.kudo img { border: none; background: #fff; }
 
     @keyframes rainbowSpin {
       0% { filter: hue-rotate(0deg); }
@@ -511,15 +464,8 @@
       pointer-events: none;
     }
 
-    .badge.star {
-      background: #ffa502;
-    }
-
-    .badge.rainbow {
-      background: linear-gradient(135deg, #ff0080, #ff8c00, #40e0d0);
-      font-size: 0.8rem;
-      font-weight: 900;
-    }
+    .badge.star { background: #ffa502; }
+    .badge.rainbow { background: linear-gradient(135deg, #ff0080, #ff8c00, #40e0d0); font-size: 0.8rem; font-weight: 900; }
 
     .pop-text {
       position: fixed;
@@ -538,50 +484,12 @@
 
     .hidden { display: none !important; }
 
-    .result-score {
-      font-size: 3rem;
-      font-weight: 900;
-      color: #ff4757;
-      margin: 10px 0 4px;
-    }
-
-    .new-record {
-      font-size: 1rem;
-      font-weight: 900;
-      color: #ff9f00;
-      margin-bottom: 6px;
-      animation: pulse 0.8s infinite;
-    }
-
-    .no-record-note {
-      font-size: 0.85rem;
-      font-weight: bold;
-      color: #777;
-      margin-bottom: 8px;
-    }
-
-    .result-lead {
-      font-size: 0.95rem;
-      color: #555;
-      font-weight: bold;
-      margin-bottom: 4px;
-    }
-
-    .result-level {
-      font-size: 1.55rem;
-      font-weight: 900;
-      color: #ff6b00;
-      margin-bottom: 8px;
-      text-shadow: 1px 1px 0 #ffeaa7;
-    }
-
-    .result-msg {
-      font-size: 1.05rem;
-      font-weight: bold;
-      color: #ff4757;
-      margin-bottom: 14px;
-      min-height: 1.2em;
-    }
+    .result-score { font-size: 3rem; font-weight: 900; color: #ff4757; margin: 10px 0 4px; }
+    .new-record { font-size: 1rem; font-weight: 900; color: #ff9f00; margin-bottom: 6px; animation: pulse 0.8s infinite; }
+    .no-record-note { font-size: 0.85rem; font-weight: bold; color: #777; margin-bottom: 8px; }
+    .result-lead { font-size: 0.95rem; color: #555; font-weight: bold; margin-bottom: 4px; }
+    .result-level { font-size: 1.55rem; font-weight: 900; color: #ff6b00; margin-bottom: 8px; text-shadow: 1px 1px 0 #ffeaa7; }
+    .result-msg { font-size: 1.05rem; font-weight: bold; color: #ff4757; margin-bottom: 14px; min-height: 1.2em; }
 
     /* ご褒美・信じる・キス演出用オーバーレイ */
     .reward-overlay {
@@ -603,11 +511,7 @@
       position: absolute;
       width: 220vmax;
       height: 220vmax;
-      background: repeating-conic-gradient(
-        from 0deg,
-        rgba(255, 255, 255, 0.38) 0deg 12deg,
-        rgba(255, 255, 255, 0) 12deg 24deg
-      );
+      background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.38) 0deg 12deg, rgba(255, 255, 255, 0) 12deg 24deg);
       animation: rotateRays 20s linear infinite;
       pointer-events: none;
     }
@@ -617,13 +521,7 @@
       to { transform: rotate(360deg); }
     }
 
-    .reward-content {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+    .reward-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
 
     .reward-img-wrap {
       position: relative;
@@ -642,14 +540,7 @@
       50% { transform: translateY(-10px) scale(1.03); }
     }
 
-    .reward-img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #fff;
-      pointer-events: none;
-    }
+    .reward-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #fff; pointer-events: none; }
 
     .reward-text {
       font-size: 1.45rem;
@@ -665,9 +556,7 @@
       padding: 0 10px;
     }
 
-    .reward-text.show {
-      opacity: 1;
-    }
+    .reward-text.show { opacity: 1; }
 
     /* 暗転＆RPG風画面 */
     .blackout-screen {
@@ -685,9 +574,7 @@
       font-family: 'DotGothic16', 'Hiragino Kaku Gothic ProN', monospace;
     }
 
-    .blackout-screen.show {
-      opacity: 1;
-    }
+    .blackout-screen.show { opacity: 1; }
 
     .rpg-window {
       width: 100%;
@@ -699,15 +586,10 @@
       color: #fff;
       box-shadow: inset 0 0 0 2px #000, inset 0 0 0 4px #888;
       text-align: center;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
     }
 
-    .rpg-text {
-      font-size: 1.35rem;
-      line-height: 1.7;
-      letter-spacing: 0.08em;
-      margin: 0;
-    }
+    .rpg-text { font-size: 1.35rem; line-height: 1.7; letter-spacing: 0.08em; margin: 0; }
 
     .die-btn {
       font-family: 'DotGothic16', 'Hiragino Kaku Gothic ProN', monospace;
@@ -721,10 +603,81 @@
       cursor: pointer;
     }
 
-    .die-btn:active {
-      background: #222;
-      color: #fff;
+    .die-btn:active { background: #222; color: #fff; }
+
+    /* 亮介3回タップ時 RPG風ゲームオーバー画面 */
+    .ryosuke-speech {
+      position: relative;
+      background: #000;
+      color: #ffeaa7;
+      border: 3px solid #fff;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+      box-shadow: 0 0 0 2px #000;
     }
+
+    .ryosuke-speech::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 12px 10px 0 10px;
+      border-style: solid;
+      border-color: #fff transparent transparent transparent;
+    }
+
+    .ryosuke-rpg-frame {
+      width: 150px;
+      height: 150px;
+      border: 4px solid #fff;
+      box-shadow: inset 0 0 0 2px #000, 0 0 24px rgba(255, 71, 87, 0.7);
+      background: #1a0005;
+      padding: 6px;
+      margin-bottom: 24px;
+      animation: floatRpg 2.2s ease-in-out infinite;
+    }
+
+    .ryosuke-rpg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* レトロRPGドット絵風のフィルタ加工 */
+      filter: contrast(1.45) saturate(1.3) brightness(0.95) drop-shadow(0 0 4px #ff4757);
+      image-rendering: pixelated;
+      border: 2px solid #ff4757;
+      pointer-events: none;
+    }
+
+    @keyframes floatRpg {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .ryosuke-btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .rpg-action-btn {
+      font-family: 'DotGothic16', 'Hiragino Kaku Gothic ProN', monospace;
+      background: #000;
+      color: #fff;
+      border: 3px solid #fff;
+      border-radius: 8px;
+      padding: 10px 26px;
+      font-size: 1.15rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+    }
+
+    .rpg-action-btn:active { background: #333; }
+    .rpg-action-btn.retry { color: #ffeaa7; }
   </style>
 </head>
 <body>
@@ -830,7 +783,7 @@
     </div>
   </div>
 
-  <!-- 暗転・RPG風画面 -->
+  <!-- 暗転・RPG風画面（ポテチ） -->
   <div id="blackoutScreen" class="blackout-screen hidden">
     <div class="rpg-window">
       <p id="rpgText" class="rpg-text">東にポテチを食べられてしまった！</p>
@@ -838,8 +791,22 @@
     <button id="dieBtn" class="die-btn">死ぬ</button>
   </div>
 
+  <!-- 亮介（爆弾）3回タップ時 RPG風ゲームオーバー画面 -->
+  <div id="ryosukeGameOverScreen" class="blackout-screen hidden">
+    <div class="ryosuke-speech">亮介だぁよぉ〜</div>
+    <div class="ryosuke-rpg-frame">
+      <img src="markup_1000003486.png" alt="亮介RPG" class="ryosuke-rpg-img" />
+    </div>
+    <div class="rpg-window">
+      <p class="rpg-text">りょうすけを叩き過ぎた！</p>
+    </div>
+    <div class="ryosuke-btn-group">
+      <button id="ryosukeRetryBtn" class="rpg-action-btn retry">もう一回</button>
+      <button id="ryosukeHomeBtn" class="rpg-action-btn">ホームへ</button>
+    </div>
+  </div>
+
   <script>
-    // スプラッシュ画面を1.5秒後にフェードアウトして非表示
     window.addEventListener('DOMContentLoaded', () => {
       const splash = document.getElementById('splashScreen');
       setTimeout(() => {
@@ -902,6 +869,7 @@
     const rewardOverlay = document.getElementById('rewardOverlay');
     const rewardText = document.getElementById('rewardText');
     const blackoutScreen = document.getElementById('blackoutScreen');
+    const ryosukeGameOverScreen = document.getElementById('ryosukeGameOverScreen');
     const rpgText = document.getElementById('rpgText');
     const dieBtn = document.getElementById('dieBtn');
     const bgm = document.getElementById('bgm');
@@ -916,7 +884,6 @@
       muteBtn.textContent = isMuted ? '🔇' : '🔊';
     });
 
-    // バイブレーション（Android等対応端末向け）
     function triggerVibrate(pattern) {
       if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
         try {
@@ -942,6 +909,7 @@
     let score = 0;
     let timeLeft = 30;
     let combo = 0;
+    let bombHitCount = 0;
     let timerId = null;
     let spawnTimerId = null;
     let kudoTimerId = null;
@@ -1049,6 +1017,23 @@
       setTimeout(() => el.remove(), 600);
     }
 
+    function triggerRyosukeGameOver() {
+      isPlaying = false;
+      bgm.pause();
+      bgm.playbackRate = 1.0;
+      clearInterval(timerId);
+      clearTimeout(spawnTimerId);
+      clearTimeout(kudoTimerId);
+      holes.forEach(h => h.hole.classList.remove('up'));
+      triggerVibrate([150, 60, 150, 60, 250]);
+
+      gameScreen.classList.add('hidden');
+      ryosukeGameOverScreen.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        ryosukeGameOverScreen.classList.add('show');
+      });
+    }
+
     function whack(holeEl, e) {
       if (!isPlaying || !holeEl.classList.contains('up') || holeEl.dataset.hit === 'true') return;
       holeEl.dataset.hit = 'true';
@@ -1060,13 +1045,19 @@
 
       if (type === 'bomb') {
         playSound('bomb');
-        triggerVibrate([80, 40, 80, 40, 120]);
+        bombHitCount++;
         score = Math.max(0, score - 20);
         combo = 0;
         showPopText('-20 💣', x, y, '#ff4757');
         gameScreen.classList.remove('shake');
         void gameScreen.offsetWidth;
         gameScreen.classList.add('shake');
+
+        if (bombHitCount >= 3) {
+          triggerRyosukeGameOver();
+          return;
+        }
+        triggerVibrate([80, 40, 80, 40, 120]);
       } else if (type === 'kudo') {
         playSound('kudo');
         triggerVibrate([30, 30, 60]);
@@ -1183,6 +1174,7 @@
       score = 0;
       timeLeft = 30;
       combo = 0;
+      bombHitCount = 0;
       kudoSpawned = false;
       isPlaying = true;
       clearTimeout(kudoTimerId);
@@ -1204,6 +1196,8 @@
       settingsScreen.classList.add('hidden');
       resultScreen.classList.add('hidden');
       rewardOverlay.classList.add('hidden');
+      ryosukeGameOverScreen.classList.remove('show');
+      ryosukeGameOverScreen.classList.add('hidden');
       gameScreen.classList.remove('hidden');
 
       createBoard();
@@ -1329,6 +1323,8 @@
       bgm.playbackRate = 1.0;
       blackoutScreen.classList.remove('show');
       blackoutScreen.classList.add('hidden');
+      ryosukeGameOverScreen.classList.remove('show');
+      ryosukeGameOverScreen.classList.add('hidden');
       rewardOverlay.classList.add('hidden');
       resultScreen.classList.add('hidden');
       gameScreen.classList.add('hidden');
@@ -1347,6 +1343,8 @@
     document.getElementById('startBtn').addEventListener('click', () => startGame(false));
     document.getElementById('retryBtn').addEventListener('click', () => startGame(isSpecialMode));
     document.getElementById('homeBtn').addEventListener('click', backToHome);
+    document.getElementById('ryosukeRetryBtn').addEventListener('click', () => startGame(false));
+    document.getElementById('ryosukeHomeBtn').addEventListener('click', backToHome);
     shareBtn.addEventListener('click', shareToX);
     document.getElementById('settingsBtn').addEventListener('click', () => {
       startScreen.classList.add('hidden');
