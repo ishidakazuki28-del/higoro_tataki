@@ -2,8 +2,19 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>日頃叩き</title>
+
+  <!-- アプリ化（アイコン・全画面・テーマカラー） -->
+  <link rel="apple-touch-icon" href="1798214374301.jpg" />
+  <link rel="icon" href="1798214374301.jpg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="日頃叩き" />
+  <meta name="theme-color" content="#ff9a9e" />
+  <meta name="format-detection" content="telephone=no" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" />
@@ -11,19 +22,29 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
       user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
     }
 
     body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
-      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow: hidden;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     }
 
     .container {
@@ -31,6 +52,8 @@
       max-width: 460px;
       padding: 16px;
       text-align: center;
+      max-height: 100dvh;
+      overflow-y: auto;
     }
 
     .card {
@@ -151,6 +174,7 @@
       margin-bottom: 4px;
       border: 3px solid #2ed573;
       background: #eee;
+      pointer-events: none;
     }
 
     .legend-img.rare {
@@ -564,6 +588,7 @@
       border-radius: 50%;
       object-fit: cover;
       border: 4px solid #fff;
+      pointer-events: none;
     }
 
     .reward-text {
@@ -1007,7 +1032,6 @@
         let type = 'normal';
 
         if (isSpecialMode) {
-          // スペシャルモード：東(rare)と工藤(kudo)のみ上限なし出現
           type = r < 0.35 ? 'kudo' : 'rare';
         } else {
           if (r < 0.22) type = 'bomb';
@@ -1094,7 +1118,6 @@
       spawnMole();
 
       if (!isSpecialMode) {
-        // 通常モードのみ：30秒のあいだでランダムに1回だけ虹色「工藤」を出現
         const kudoDelay = (Math.random() * 20 + 5) * 1000;
         kudoTimerId = setTimeout(spawnKudo, kudoDelay);
       }
@@ -1126,7 +1149,6 @@
       rewardBtn.classList.add('hidden');
 
       if (isSpecialMode) {
-        // スペシャルモードはハイスコア記録なし＋東の写真＆キャプション表示
         resultSpecialBadge.classList.remove('hidden');
         specialResultComment.classList.remove('hidden');
         newRecordBadge.classList.add('hidden');
