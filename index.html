@@ -41,6 +41,12 @@
       transition: transform 0.1s;
     }
 
+    .card.special-mode {
+      background: rgba(255, 248, 225, 0.96);
+      box-shadow: 0 0 30px rgba(255, 193, 7, 0.7), 0 12px 30px rgba(0, 0, 0, 0.2);
+      border: 3px solid #ffd54f;
+    }
+
     .shake {
       animation: shake 0.3s cubic-bezier(.36,.07,.19,.97) both;
     }
@@ -75,6 +81,18 @@
       font-weight: bold;
       color: #e65100;
       margin-bottom: 14px;
+    }
+
+    .special-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff6b81, #ffa502, #ff6b81);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(255, 107, 129, 0.4);
     }
 
     .legend {
@@ -152,6 +170,29 @@
       box-shadow: 0 1px 0 #a4b0be;
     }
 
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 11px 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #444;
+      margin-bottom: 12px;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .share-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #444;
+    }
+
     .choice-btn {
       display: block;
       width: 100%;
@@ -179,6 +220,12 @@
       background: linear-gradient(180deg, #57606f 0%, #2f3542 100%);
       color: #fff;
       box-shadow: 0 5px 0 #1e222a;
+    }
+
+    .choice-kiss {
+      background: linear-gradient(180deg, #ff7eb3 0%, #ff4785 100%);
+      color: #fff;
+      box-shadow: 0 5px 0 #c2185b;
     }
 
     .reward-btn {
@@ -393,6 +440,13 @@
       animation: pulse 0.8s infinite;
     }
 
+    .no-record-note {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #777;
+      margin-bottom: 8px;
+    }
+
     .result-lead {
       font-size: 0.95rem;
       color: #555;
@@ -416,7 +470,7 @@
       min-height: 1.2em;
     }
 
-    /* ご褒美・信じる演出用オーバーレイ */
+    /* ご褒美・信じる・キス演出用オーバーレイ */
     .reward-overlay {
       position: fixed;
       inset: 0;
@@ -598,10 +652,12 @@
       <h1>設定</h1>
       <button id="believeBtn" class="choice-btn choice-believe">ジャンクション東を信じる</button>
       <button id="doubtBtn" class="choice-btn choice-doubt">ジャンクション東を信じない</button>
+      <button id="kissBtn" class="choice-btn choice-kiss">ジャンクション東とキスをする</button>
     </div>
 
     <!-- ゲーム画面 -->
     <div id="gameScreen" class="card hidden">
+      <div id="specialBadge" class="special-badge hidden">💋 スペシャルモード（東＆工藤のみ）</div>
       <div class="hud">
         <div>スコア: <span id="score" class="score">0</span></div>
         <div>残り: <span id="timeLeft" class="time">30</span>秒</div>
@@ -614,8 +670,10 @@
     <!-- 結果画面 -->
     <div id="resultScreen" class="card hidden">
       <h1>終了！</h1>
+      <div id="resultSpecialBadge" class="special-badge hidden">💋 スペシャルモード結果</div>
       <div class="result-score"><span id="finalScore">0</span> 点</div>
       <div id="newRecordBadge" class="new-record hidden">🎉 NEW RECORD! ハイスコア更新！</div>
+      <div id="noRecordNote" class="no-record-note hidden">※スペシャルモードの記録はハイスコアに保存されません</div>
       <div class="highscore-box">🏆 ハイスコア: <span id="resultHighScore">0</span> 点</div>
       <div class="result-lead">あなたの日頃叩きレベルは…</div>
       <div id="resultLevel" class="result-level"></div>
@@ -624,12 +682,18 @@
         <button id="rewardBtn" class="reward-btn hidden">✨ ご褒美コンテンツ ✨</button>
       </div>
       <div>
+        <button id="shareBtn" class="share-btn">𝕏 結果をポストする</button>
+      </div>
+      <div>
         <button id="retryBtn" class="btn">もう一回遊ぶ！</button>
+      </div>
+      <div>
+        <button id="homeBtn" class="settings-btn">ホームへ戻る</button>
       </div>
     </div>
   </div>
 
-  <!-- ご褒美・信じる演出画面 -->
+  <!-- ご褒美・信じる・キス演出画面 -->
   <div id="rewardOverlay" class="reward-overlay hidden">
     <div class="reward-rays"></div>
     <div class="reward-content">
@@ -671,12 +735,19 @@
       'じゃあポテチ全部食べるよ'
     ];
 
+    const KISS_LINES = [
+      'キスしてくれてありがとう',
+      'もう…ポテチは食べないよ'
+    ];
+
     const HIGH_SCORE_KEY = 'higoro_tataki_high_score';
 
     const startScreen = document.getElementById('startScreen');
     const settingsScreen = document.getElementById('settingsScreen');
     const gameScreen = document.getElementById('gameScreen');
     const resultScreen = document.getElementById('resultScreen');
+    const specialBadge = document.getElementById('specialBadge');
+    const resultSpecialBadge = document.getElementById('resultSpecialBadge');
     const gridEl = document.getElementById('grid');
     const scoreEl = document.getElementById('score');
     const timeLeftEl = document.getElementById('timeLeft');
@@ -685,9 +756,11 @@
     const startHighScoreEl = document.getElementById('startHighScore');
     const resultHighScoreEl = document.getElementById('resultHighScore');
     const newRecordBadge = document.getElementById('newRecordBadge');
+    const noRecordNote = document.getElementById('noRecordNote');
     const resultLevelEl = document.getElementById('resultLevel');
     const resultMsgEl = document.getElementById('resultMsg');
     const rewardBtn = document.getElementById('rewardBtn');
+    const shareBtn = document.getElementById('shareBtn');
     const rewardOverlay = document.getElementById('rewardOverlay');
     const rewardText = document.getElementById('rewardText');
     const blackoutScreen = document.getElementById('blackoutScreen');
@@ -726,6 +799,7 @@
     let spawnTimerId = null;
     let kudoTimerId = null;
     let kudoSpawned = false;
+    let isSpecialMode = false;
     let rewardTimers = [];
     let isPlaying = false;
     let audioCtx = null;
@@ -897,8 +971,14 @@
         const picked = available[Math.floor(Math.random() * available.length)];
         const r = Math.random();
         let type = 'normal';
-        if (r < 0.22) type = 'bomb';
-        else if (r < 0.40) type = 'rare';
+
+        if (isSpecialMode) {
+          // スペシャルモード：東(rare)と工藤(kudo)のみ上限なし出現
+          type = r < 0.35 ? 'kudo' : 'rare';
+        } else {
+          if (r < 0.22) type = 'bomb';
+          else if (r < 0.40) type = 'rare';
+        }
 
         picked.hole.dataset.type = type;
         picked.hole.dataset.hit = 'false';
@@ -911,6 +991,9 @@
         } else if (type === 'rare') {
           picked.badge.textContent = '★';
           picked.badge.className = 'badge star';
+        } else if (type === 'kudo') {
+          picked.badge.textContent = '🌈';
+          picked.badge.className = 'badge rainbow';
         } else {
           picked.badge.className = 'badge hidden';
         }
@@ -940,8 +1023,10 @@
       spawnTimerId = setTimeout(spawnMole, nextInterval);
     }
 
-    function startGame() {
+    function startGame(special = false) {
+      isSpecialMode = special;
       initAudio();
+      bgm.playbackRate = isSpecialMode ? 1.25 : 1.0;
       bgm.currentTime = 0;
       bgm.play().catch(() => {});
 
@@ -957,17 +1042,28 @@
       timeLeftEl.classList.remove('danger');
       comboBadge.textContent = '';
 
+      if (isSpecialMode) {
+        gameScreen.classList.add('special-mode');
+        specialBadge.classList.remove('hidden');
+      } else {
+        gameScreen.classList.remove('special-mode');
+        specialBadge.classList.add('hidden');
+      }
+
       startScreen.classList.add('hidden');
       settingsScreen.classList.add('hidden');
       resultScreen.classList.add('hidden');
+      rewardOverlay.classList.add('hidden');
       gameScreen.classList.remove('hidden');
 
       createBoard();
       spawnMole();
 
-      // 30秒のあいだでランダムなタイミング（5〜25秒後）に1回だけ虹色「工藤」を出現させる
-      const kudoDelay = (Math.random() * 20 + 5) * 1000;
-      kudoTimerId = setTimeout(spawnKudo, kudoDelay);
+      if (!isSpecialMode) {
+        // 通常モードのみ：30秒のあいだでランダムに1回だけ虹色「工藤」を出現
+        const kudoDelay = (Math.random() * 20 + 5) * 1000;
+        kudoTimerId = setTimeout(spawnKudo, kudoDelay);
+      }
 
       timerId = setInterval(() => {
         timeLeft--;
@@ -984,6 +1080,7 @@
     function endGame() {
       isPlaying = false;
       bgm.pause();
+      bgm.playbackRate = 1.0;
       clearInterval(timerId);
       clearTimeout(spawnTimerId);
       clearTimeout(kudoTimerId);
@@ -994,12 +1091,21 @@
       finalScoreEl.textContent = score;
       rewardBtn.classList.add('hidden');
 
-      const currentHigh = getHighScore();
-      if (score > currentHigh) {
-        localStorage.setItem(HIGH_SCORE_KEY, String(score));
-        newRecordBadge.classList.remove('hidden');
-      } else {
+      if (isSpecialMode) {
+        // スペシャルモードはハイスコア記録なし
+        resultSpecialBadge.classList.remove('hidden');
         newRecordBadge.classList.add('hidden');
+        noRecordNote.classList.remove('hidden');
+      } else {
+        resultSpecialBadge.classList.add('hidden');
+        noRecordNote.classList.add('hidden');
+        const currentHigh = getHighScore();
+        if (score > currentHigh) {
+          localStorage.setItem(HIGH_SCORE_KEY, String(score));
+          newRecordBadge.classList.remove('hidden');
+        } else {
+          newRecordBadge.classList.add('hidden');
+        }
       }
       updateHighScoreDisplay();
 
@@ -1022,12 +1128,11 @@
       }
     }
 
-    function playDivineSequence(lines, finalRpgMessage) {
+    function playDivineSequence(lines, finalRpgMessage, onComplete) {
       clearRewardTimers();
       resultScreen.classList.add('hidden');
       settingsScreen.classList.add('hidden');
       startScreen.classList.add('hidden');
-      rpgText.textContent = finalRpgMessage;
 
       rewardOverlay.classList.remove('hidden');
       rewardText.classList.remove('show');
@@ -1049,21 +1154,29 @@
         }, startAt + fadeOutTime));
       });
 
-      const blackoutAt = lines.length * interval;
-      rewardTimers.push(setTimeout(() => {
-        blackoutScreen.classList.remove('hidden');
-        requestAnimationFrame(() => {
-          blackoutScreen.classList.add('show');
-        });
-      }, blackoutAt));
+      const endAt = lines.length * interval;
+      if (onComplete) {
+        rewardTimers.push(setTimeout(onComplete, endAt));
+      } else {
+        rpgText.textContent = finalRpgMessage;
+        rewardTimers.push(setTimeout(() => {
+          blackoutScreen.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            blackoutScreen.classList.add('show');
+          });
+        }, endAt));
 
-      rewardTimers.push(setTimeout(() => {
-        rewardOverlay.classList.add('hidden');
-      }, blackoutAt + 900));
+        rewardTimers.push(setTimeout(() => {
+          rewardOverlay.classList.add('hidden');
+        }, endAt + 900));
+      }
     }
 
     function backToHome() {
       clearRewardTimers();
+      isSpecialMode = false;
+      bgm.pause();
+      bgm.playbackRate = 1.0;
       blackoutScreen.classList.remove('show');
       blackoutScreen.classList.add('hidden');
       rewardOverlay.classList.add('hidden');
@@ -1074,8 +1187,17 @@
       startScreen.classList.remove('hidden');
     }
 
-    document.getElementById('startBtn').addEventListener('click', startGame);
-    document.getElementById('retryBtn').addEventListener('click', startGame);
+    function shareToX() {
+      const text = `日頃叩きで${score}点でした！そんなことより、世界は資本主義に依存しすぎていると思いませんか？`;
+      const url = window.location.href;
+      const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+      window.open(shareUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => startGame(false));
+    document.getElementById('retryBtn').addEventListener('click', () => startGame(isSpecialMode));
+    document.getElementById('homeBtn').addEventListener('click', backToHome);
+    shareBtn.addEventListener('click', shareToX);
     document.getElementById('settingsBtn').addEventListener('click', () => {
       startScreen.classList.add('hidden');
       settingsScreen.classList.remove('hidden');
@@ -1085,6 +1207,9 @@
     });
     document.getElementById('doubtBtn').addEventListener('click', () => {
       window.location.href = 'https://x.com/bougain_masaya';
+    });
+    document.getElementById('kissBtn').addEventListener('click', () => {
+      playDivineSequence(KISS_LINES, '', () => startGame(true));
     });
     rewardBtn.addEventListener('click', () => {
       playDivineSequence(REWARD_LINES, '東にポテチを食べられてしまった！');
